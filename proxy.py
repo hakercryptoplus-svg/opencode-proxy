@@ -33,8 +33,14 @@ def proxy():
     }
     
     try:
-        # بناء URL الهدف بشكل ديناميكي
-        full_target_url = f"{TARGET_API_BASE_URL}/chat/completions"
+        # بناء URL الهدف بشكل صحيح (TARGET_API_BASE_URL يحتوي بالفعل على /api/v1)
+        # السكربت السابق كان يضيف /chat/completions لـ URL يحتوي عليها أصلاً أو يكررها
+        # سنقوم بالتأكد من بناء الرابط النهائي بشكل صحيح
+        base = TARGET_API_BASE_URL.rstrip('/')
+        full_target_url = f"{base}/chat/completions"
+        
+        print(f"Forwarding to: {full_target_url}", file=sys.stderr)
+        
         response = requests.post(full_target_url, headers=headers, json=data, stream=True)
         print(f"Forwarded. Status: {response.status_code}", file=sys.stderr)
         
