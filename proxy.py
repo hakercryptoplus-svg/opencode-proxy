@@ -36,8 +36,11 @@ def proxy():
         # بناء URL الهدف بشكل صحيح (TARGET_API_BASE_URL يحتوي بالفعل على /api/v1)
         # السكربت السابق كان يضيف /chat/completions لـ URL يحتوي عليها أصلاً أو يكررها
         # سنقوم بالتأكد من بناء الرابط النهائي بشكل صحيح
-        base = TARGET_API_BASE_URL.rstrip('/')
-        full_target_url = f"{base}/chat/completions"
+        # TARGET_API_BASE_URL already contains /api/v1/chat/completions or similar
+        # We should just use it directly or append only if missing
+        full_target_url = TARGET_API_BASE_URL
+        if not full_target_url.endswith("/chat/completions"):
+            full_target_url = full_target_url.rstrip('/') + "/chat/completions"
         
         print(f"Forwarding to: {full_target_url}", file=sys.stderr)
         
